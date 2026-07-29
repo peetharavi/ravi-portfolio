@@ -1,42 +1,73 @@
-import { motion } from "framer-motion";
-import Reveal from "../components/Reveal";
+import { Link } from "react-router-dom";
 
-const projects = [
+const projectsData = [
   {
-    title: "AI Platform",
-    img: "https://images.unsplash.com/photo-1677442136019-21780ecad995",
+    id: "safety-monitoring",
+    title: "Smart Site Safety Monitoring",
+    img: "https://images.unsplash.com/photo-1581091215367-59ab6b4f2e9b",
   },
   {
-    title: "IoT Dashboard",
+    id: "ai-video-analytics",
+    title: "AI Video Analytics Platform",
     img: "https://images.unsplash.com/photo-1551288049-bebda4e38f71",
   },
   {
-    title: "E-Commerce",
-    img: "https://images.unsplash.com/photo-1519389950473-47ba0277781c",
+    id: "iot-services",
+    title: "IoT Managed Services",
+    img: "https://images.unsplash.com/photo-1518770660439-4636190af475",
+  },
+  {
+    id: "motopark",
+    title: "Motopark E-Commerce Platform",
+    img: "https://images.unsplash.com/photo-1512496015851-a90fb38ba796",
+  },
+  {
+    id: "water-management",
+    title: "Smart City Water Management",
+    img: "https://images.unsplash.com/photo-1509395176047-4a66953fd231",
+  },
+  {
+    id: "smart-campus",
+    title: "Smart Campus",
+    img: "https://images.unsplash.com/photo-1503676260728-1c00da094a0b",
+  },
+  {
+    id: "vr-cricket",
+    title: "Virtual Reality Cricket Bat",
+    img: "https://images.unsplash.com/photo-1593341646782-e0c4e6bb7c83",
   },
 ];
 
 export default function Projects() {
   return (
-    <motion.div className="min-h-screen pt-28 px-10">
-      <Reveal>
-        <h1 className="text-4xl mb-10 gradient-text">Projects</h1>
-      </Reveal>
+    <section className="min-h-screen bg-[#050816] text-white px-6 md:px-20 py-24">
+      
+      <h1 className="text-3xl md:text-5xl font-bold mb-12 text-center">
+        My Projects
+      </h1>
 
       <div className="grid md:grid-cols-3 gap-8">
-        {projects.map((p, i) => (
-          <motion.div
-            key={i}
-            whileHover={{ rotateY: 10, scale: 1.05 }}
-            className="rounded-2xl overflow-hidden bg-white/5 border border-white/10"
+        {projectsData.map((project) => (
+          <Link
+            key={project.id}
+            to={`/projects/${project.id}`}
+            className="rounded-xl overflow-hidden bg-white/5 border border-white/10 hover:scale-105 transition duration-300"
           >
-            <img src={p.img} className="h-48 w-full object-cover" />
-            <div className="p-5">
-              <h2 className="text-lg">{p.title}</h2>
+            <img
+              src={project.img}
+              alt={project.title}
+              className="w-full h-48 object-cover"
+            />
+
+            <div className="p-4">
+              <h2 className="text-lg font-semibold">
+                {project.title}
+              </h2>
             </div>
-          </motion.div>
+          </Link>
         ))}
       </div>
-    </motion.div>
+
+    </section>
   );
 }

@@ -9,6 +9,8 @@ import Projects from "./pages/Projects";
 import About from "./pages/About";
 import Contact from "./pages/Contact";
 
+import ProjectDetails from "./pages/ProjectDetails";
+
 export default function App() {
   const location = useLocation();
 
@@ -58,6 +60,8 @@ export default function App() {
               </PageWrapper>
             }
           />
+
+          <Route path="/projects/:id" element={<ProjectDetails />} />
 
         </Routes>
       </AnimatePresence>
