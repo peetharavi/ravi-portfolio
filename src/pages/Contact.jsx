@@ -39,15 +39,16 @@ export default function Contact() {
 
           {/* EMAIL */}
           <div className="bg-white/5 p-6 rounded-xl border border-white/10 hover:border-blue-500 transition">
-            <h3 className="text-lg font-semibold mb-2">📧 Email</h3>
-            <p className="text-gray-400">ravipeetha@example.com</p>
+            <h3 className="text-lg font-semibold mb-2">📧 Email & Mobile</h3>
+            <p className="text-gray-400">ravipeetha01@gmail.com</p>
+            <p className="text-gray-400">+91 9949492654</p>
           </div>
 
           {/* LINKEDIN */}
           <div className="bg-white/5 p-6 rounded-xl border border-white/10 hover:border-blue-500 transition">
             <h3 className="text-lg font-semibold mb-2">💼 LinkedIn</h3>
             <a
-              href="https://linkedin.com"
+              href="https://www.linkedin.com/in/peetha-ravi/"
               target="_blank"
               rel="noopener noreferrer"
               className="text-blue-400 hover:underline"
@@ -59,7 +60,7 @@ export default function Contact() {
           {/* LOCATION */}
           <div className="bg-white/5 p-6 rounded-xl border border-white/10 hover:border-blue-500 transition">
             <h3 className="text-lg font-semibold mb-2">📍 Location</h3>
-            <p className="text-gray-400">Dubai, UAE</p>
+            <p className="text-gray-400">INDIA, UAE, KSA, USA</p>
           </div>
 
           {/* CTA */}

@@ -40,7 +40,7 @@ const projectsData = [
 
 export default function Projects() {
   return (
-    <section className="min-h-screen bg-[#050816] text-white px-6 md:px-20 py-24">
+    <section id="projects" className="min-h-screen bg-[#050816] text-white px-6 md:px-20 py-24">
       
       <h1 className="text-3xl md:text-5xl font-bold mb-12 text-center">
         My Projects

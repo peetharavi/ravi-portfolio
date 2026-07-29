@@ -11,6 +11,10 @@ import Contact from "./pages/Contact";
 
 import ProjectDetails from "./pages/ProjectDetails";
 
+import Blogs from "./pages/Blogs";
+
+
+
 export default function App() {
   const location = useLocation();
 
@@ -51,6 +55,8 @@ export default function App() {
               </PageWrapper>
             }
           />
+
+          <Route path="/blogs" element={<Blogs />} />
 
           <Route
             path="/contact"
