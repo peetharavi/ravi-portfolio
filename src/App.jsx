@@ -1,26 +1,85 @@
-import { BrowserRouter, Routes, Route } from "react-router-dom";
+import { Routes, Route, useLocation } from "react-router-dom";
+import { AnimatePresence, motion } from "framer-motion";
+
 import Navbar from "./components/Navbar";
+// import CursorGlow from "./components/CursorGlow";
+
 import Home from "./pages/Home";
-import Blog from "./pages/Blog";
-import BlogDetail from "./pages/BlogDetail";
 import Projects from "./pages/Projects";
 import About from "./pages/About";
 import Contact from "./pages/Contact";
 
 export default function App() {
+  const location = useLocation();
+
   return (
-    <BrowserRouter>
-      <div className="bg-white dark:bg-[#0B0F19] text-black dark:text-white min-h-screen">
-        <Navbar />
-        <Routes>
-          <Route path="/" element={<Home />} />
-          <Route path="/blog" element={<Blog />} />
-          <Route path="/blog/:slug" element={<BlogDetail />} />
-          <Route path="/projects" element={<Projects />} />
-          <Route path="/about" element={<About />} />
-          <Route path="/contact" element={<Contact />} />
+    <div className="bg-[#050816] min-h-screen text-white">
+      
+      {/* Optional cursor glow */}
+      {/* <CursorGlow /> */}
+
+      <Navbar />
+
+      <AnimatePresence mode="wait">
+        <Routes location={location} key={location.pathname}>
+
+          <Route
+            path="/"
+            element={
+              <PageWrapper>
+                <Home />
+              </PageWrapper>
+            }
+          />
+
+          <Route
+            path="/projects"
+            element={
+              <PageWrapper>
+                <Projects />
+              </PageWrapper>
+            }
+          />
+
+          <Route
+            path="/about"
+            element={
+              <PageWrapper>
+                <About />
+              </PageWrapper>
+            }
+          />
+
+          <Route
+            path="/contact"
+            element={
+              <PageWrapper>
+                <Contact />
+              </PageWrapper>
+            }
+          />
+
         </Routes>
-      </div>
-    </BrowserRouter>
+      </AnimatePresence>
+    </div>
   );
 }
+
+
+
+
+
+
+// 🔥 PAGE ANIMATION WRAPPER (IMPORTANT)
+const PageWrapper = ({ children }) => {
+  return (
+    <motion.div
+      initial={{ opacity: 0, y: 40 }}
+      animate={{ opacity: 1, y: 0 }}
+      exit={{ opacity: 0, y: -40 }}
+      transition={{ duration: 0.5 }}
+    >
+      {children}
+    </motion.div>
+  );
+};
