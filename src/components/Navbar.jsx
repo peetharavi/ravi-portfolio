@@ -6,8 +6,9 @@ export default function Navbar() {
 
   const navLinks = [
     { name: "Home", path: "/" },
-    { name: "Projects", path: "/projects" },
     { name: "About", path: "/about" },
+    { name: "Projects", path: "/projects" },
+
     { name: "Contact", path: "/contact" },
   ];
 
